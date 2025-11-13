@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vometh’s Birthday Invite 💖</title>
+<style>
+  body {
+    background-color: #ffd6e8;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  h1 {
+    color: #ff5c8d;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px #fff;
+    text-align: center;
+  }
+
+  .envelope {
+    position: relative;
+    width: 350px;
+    height: 300px;
+    background-color: #ffc0cb;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    overflow: hidden;
+    transition: transform 0.4s ease;
+  }
+
+  .envelope:hover {
+    transform: scale(1.05);
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: #ffb6c1;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: transform 0.8s ease;
+    transform-origin: top;
+  }
+
+  .card {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0;
+    background-color: white;
+    text-align: center;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: height 0.8s ease;
+  }
+
+  .open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .open .card {
+    height: 260px;
+  }
+
+  .card p {
+    font-size: 16px;
+    color: #ff2d75;
+    font-weight: bold;
+    margin: 5px 0;
+  }
+
+  .buttons {
+    margin-top: 10px;
+  }
+
+  button {
+    background-color: #ffb6c1;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 15px;
+    font-size: 14px;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ff88a3;
+    color: white;
+  }
+
+  .open-btn {
+    margin-bottom: 20px;
+    background-color: #ff5c8d;
+    color: white;
+    font-weight: bold;
+  }
+
+  .bow {
+    width: 50px;
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .response-gif {
+    display: none;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 15px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="invite-title">💌 You’re Invited to Vometh’s Birthday 💌</h1>
+<button class="open-btn" onclick="openEnvelope()">💌 Open Invitation 💌</button>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="card">
+    <h2>🎀 Pre-Birthday Celebration 🎀</h2>
+    <p><strong>Date:</strong> December 13, 2025 | 7:30 PM</p>
+    <p><strong>Venue:</strong> Aurora Sky Lounge</p>
+    <p><strong>Dress Code:</strong> Black or White</p>
+
+    <!-- Cute RSVP text -->
+    <p style="color:#ff2d75; font-weight:bold; margin:10px 0;">Ready for some birthday magic?</p>
+
+    <div class="buttons">
+      <button onclick="rsvp('yes')">Yes 💖</button>
+      <button onclick="rsvp('no')">No 😢</button>
+    </div>
+  </div>
+  <img class="bow" src="https://i.imgur.com/Pr1qN9q.png" alt="Pink Bow">
+</div>
+
+<img id="response-gif" class="response-gif" src="" alt="Response GIF">
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b3de4b8e7.mp3?filename=soft-piano-ambient-112199.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openEnvelope() {
+  document.getElementById('envelope').classList.add('open');
+}
+
+const params = new URLSearchParams(window.location.search);
+const name = params.get('name');
+if (name) {
+  document.getElementById('invite-title').innerHTML = `💌 You’re Invited, <span style="color:#ff2d75;">${name}</span>, to Vometh’s Birthday 💌`;
+}
+
+function rsvp(answer) {
+  const envelope = document.getElementById('envelope');
+  const gif = document.getElementById('response-gif');
+
+  envelope.style.display = 'none'; // hide envelope
+  gif.style.display = 'block'; // show GIF
+
+  if(answer === 'yes') {
+    gif.src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGRvY2VscHNmc29paWhsdGVhZnJ6dDFxajUxZDg2NTk2cW44NDBtcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/T70hpBP1L0N7U0jtkq/giphy.gif";
+  } else {
+    gif.src = "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDZoNzI5a3g0dDd0d3VtbWhtYmNmMzFmbXI1ZGZ2NW4zYjg1b3AybiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/98MaHVwJOmWMz4cz1K/giphy.gif";
+  }
+}
+</script>
+
+</body>
+</html>
